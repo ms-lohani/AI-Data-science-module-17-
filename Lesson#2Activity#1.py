@@ -1,22 +1,38 @@
+# Step 1: Import packages, functions, and classes
 import numpy as np
-import seaborn as sns
-import matplotlib.pyplot as plt
-from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, confusion_matrix
 
-dataset = load_breast_cancer()
+# Step 2: Get data
+x = np.arange(10).reshape(-1, 1)
+y = np.array([0, 1, 0, 0, 1, 1, 1, 1, 1, 1])
 
-sns.set_style('dark')
-import matplotlib as mpl
-mpl.style.use(['https://gist.githubusercontent.com/BrendanMartin/01e71bb9550774e2ccff3af7574c0020/raw/6fa9681c7d0232d34c9271de9be150e584e606fe/lds_default.mplstyle'])
-mpl.rcParams.update({"figure.figsize": (8,6), "axes.titlepad": 22.0})
+# Step 3: Create a model and train it
+model = LogisticRegression(solver='liblinear', C=10.0, random_state=0)
+model.fit(x, y)
 
-print('Target variables  : ', dataset['target_names'])
+# Step 4: Evaluate the model
+p_pred = model.predict_proba(x)
+y_pred = model.predict(x)
+score_ = model.score(x, y)
+conf_m = confusion_matrix(y, y_pred)
+report = classification_report(y, y_pred)
 
-(unique, counts) = np.unique(dataset['target'], return_counts=True)
+print('x:', x, sep='\n')
 
-print('Unique values of the target variable', unique)
-print('Counts of the target variable :', counts)
+print('y:', y, sep='\n', end='\n\n')
 
-sns.barplot(x=dataset['target_names'], y=counts)
-plt.title('Target variable counts in dataset')
-plt.show()
+print('intercept:', model.intercept_)
+
+print('coef:', model.coef_, end='\n\n')
+
+print('p_pred:', p_pred, sep='\n', end='\n\n')
+
+print('y_pred:', y_pred, end='\n\n')
+
+
+
+
+
+
+
